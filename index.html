@@ -1,0 +1,345 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>EduStream - Online Learning Platform</title> 
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <script src="https://unpkg.com/lucide@latest"></script> 
+    <style> 
+    
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } } 
+        @keyframes bounceIn { 0% { transform: translateY(100%); opacity: 0; } 60% { transform: translateY(
+10%); opacity: 1; } 100% { transform: translateY(0); } } 
+        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; } 
+        .animate-bounce-in { animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; } 
+        .hidden-custom { display: none !important; } 
+    </style> 
+</head> 
+<body class="min-h-screen bg-gray-50 font-sans text-gray-800"> 
+ 
+
+    <nav class="bg-white shadow-sm sticky top-0 z-20"> 
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> 
+            <div class="flex items-center gap-2 text-indigo-600"> 
+                <i data-lucide="book-open" class="w-7 h-7" stroke-width="2.5"></i> 
+                <span class="text-xl font-extrabold tracking-tight">EduStream</span> 
+            </div> 
+            <div class="hidden md:flex items-center gap-8 font-medium text-gray-600"> 
+                <a href="#" class="hover:text-indigo-600 transition">Courses</a> 
+                <a href="#" class="hover:text-indigo-600 transition">Mentors</a> 
+                <a href="#" class="hover:text-indigo-600 transition">Testimonials</a> 
+            </div> 
+            <div class="flex items-center gap-3"> 
+                <span id="enrollment-count" class="text-sm font-medium text-gray-500 hidden sm:block">Start 
+Learning</span> 
+                <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full font-medium 
+transition text-sm shadow-md hover:shadow-lg"> 
+                    Get Started 
+                </button> 
+            </div> 
+        </div> 
+    </nav> 
+ 
+    <!-- Hero Section --> 
+    <section class="bg-indigo-900 text-white py-20 px-6"> 
+        <div class="max-w-4xl mx-auto text-center space-y-6"> 
+            <h1 class="text-4xl md:text-5xl font-bold leading-tight"> 
+                Unlock Your Potential with <span class="text-indigo-300">Expert-Led</span> Courses 
+            </h1> 
+            <p class="text-indigo-100 text-lg md:text-xl max-w-2xl mx-auto"> 
+                Join thousands of learners worldwide. Master new skills in tech, business, and design with our 
+immersive curriculum. 
+            </p> 
+            <div class="pt-4 flex justify-center gap-4 flex-wrap"> 
+                <button class="bg-white text-indigo-900 px-8 py-3 rounded-full font-bold hover:bg-gray-100 
+transition shadow-lg flex items-center gap-2"> 
+                    Browse Courses <i data-lucide="search" class="w-4 h-4"></i> 
+                </button> 
+                <button class="bg-transparent border-2 border-indigo-400 text-indigo-100 px-8 py-3 rounded-full 
+font-bold hover:bg-indigo-800 transition flex items-center gap-2"> 
+                    How it Works <i data-lucide="play" class="w-4 h-4"></i> 
+                </button> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <!-- Main Content --> 
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-16"> 
+         
+        <!-- Course Listings --> 
+        <section> 
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4"> 
+                <div> 
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Featured Courses</h2> 
+                    <p class="text-gray-500">Explore our highest-rated content</p> 
+                </div> 
+                <div class="relative w-full md:w-72"> 
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h
+4"></i> 
+                    <input  
+                        type="text"  
+                        id="search-input" 
+                        placeholder="Search courses..."  
+                        class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo
+500 outline-none transition-all" 
+                    /> 
+                </div> 
+            </div> 
+ 
+            <div id="courses-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"> 
+                <!-- Courses injected via JS --> 
+            </div> 
+             
+            <div id="no-results" class="hidden-custom text-center py-12 text-gray-500 bg-white rounded-xl 
+border border-dashed border-gray-300"> 
+                No courses found matching your search. 
+            </div> 
+        </section> 
+ 
+        <!-- Testimonials --> 
+        <section class="bg-indigo-50 rounded-3xl p-8 md:p-12 relative overflow-hidden"> 
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-indigo-100 rounded-full opacity
+50"></div> 
+            <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-indigo-200 rounded-full opacity
+30"></div> 
+             
+            <div class="text-center max-w-2xl mx-auto mb-10 relative z-10"> 
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Trusted by Students</h2> 
+                <p class="text-gray-600">Don't just take our word for it. Hear from those who have transformed 
+their lives.</p> 
+            </div> 
+             
+            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-6 relative z-10"> 
+                
+            </div> 
+        </section> 
+    </main> 
+ 
+
+    <div id="enroll-modal" class="fixed inset-0 bg-black/60 z-50 hidden-custom flex items-center justify
+center p-4 backdrop-blur-sm"> 
+        <div class="bg-white rounded-2xl w-full max-w-md p-6 shadow-2xl animate-fade-in"> 
+            <div class="flex justify-between items-center mb-4"> 
+                <h3 class="text-xl font-bold text-gray-900">Confirm Enrollment</h3> 
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition-colors"> 
+                    <i data-lucide="x" class="w-5 h-5"></i> 
+                </button> 
+            </div> 
+            <div class="bg-gray-50 p-4 rounded-xl mb-6 flex gap-4 items-center border border-gray-100"> 
+                <div class="bg-indigo-100 p-3 rounded-lg"><i data-lucide="book-open" class="text-indigo-600 w
+6 h-6"></i></div> 
+                <div> 
+                    <h4 id="modal-course-title" class="font-bold text-gray-900"></h4> 
+                    <p class="text-sm text-gray-500"><span id="modal-course-instructor"></span> • <span 
+id="modal-course-price" class="text-indigo-600 font-semibold"></span></p> 
+                </div> 
+            </div> 
+            <div class="space-y-3"> 
+                <button onclick="confirmEnrollment()" class="w-full bg-indigo-600 hover:bg-indigo-700 text
+white font-bold py-3 rounded-xl transition shadow-lg shadow-indigo-200"> 
+                    Confirm & Pay <span id="modal-btn-price"></span> 
+                </button> 
+                <button onclick="closeModal()" class="w-full bg-white border border-gray-200 text-gray-700 font
+bold py-3 rounded-xl hover:bg-gray-50 transition"> 
+                    Cancel 
+                </button> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    
+    <div id="success-toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-4 rounded-xl 
+shadow-2xl hidden-custom items-center gap-3 z-50"> 
+        <i data-lucide="check-circle" class="text-green-400 w-6 h-6"></i> 
+        <div> 
+            <p class="font-bold">Successfully enrolled!</p> 
+            <p class="text-xs text-gray-400">Ready to start learning.</p> 
+        </div> 
+    </div> 
+ 
+    
+    <footer class="bg-gray-900 text-gray-400 py-12 px-6 mt-12"> 
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"> 
+            <div class="flex items-center gap-2 text-white"> 
+                <i data-lucide="book-open" class="w-6 h-6"></i> 
+                <span class="text-lg font-bold">EduStream</span> 
+            </div> 
+            <div class="text-sm">© 2024 EduStream Inc. All rights reserved.</div> 
+            <div class="flex gap-6"> 
+                <i data-lucide="users" class="w-5 h-5 hover:text-white cursor-pointer transition"></i> 
+                <i data-lucide="award" class="w-5 h-5 hover:text-white cursor-pointer transition"></i> 
+            </div> 
+        </div> 
+    </footer> 
+ 
+    <script> 
+         
+        const COURSES = [ 
+            { id: 1, title: 'Complete Web Development Bootcamp', instructor: 'Sarah Smith', rating: 4.9, students: 
+12500, price: 'Rs12,000', category: 'Tech', image: 'bg-blue-100' }, 
+            { id: 2, title: 'Digital Marketing Masterclass', instructor: 'John Doe', rating: 4.7, students: 8200, price: 
+'Rs10,000', category: 'Business', image: 'bg-green-100' }, 
+            { id: 3, title: 'UX/UI Design Fundamentals', instructor: 'Emily Chen', rating: 4.8, students: 5600, price: 
+'Rs8,000', category: 'Design', image: 'bg-purple-100' }, 
+            { id: 4, title: 'Data Science for Beginners', instructor: 'Dr. Alan Grant', rating: 4.6, students: 9100, 
+price: 'Rs14,000', category: 'Data', image: 'bg-red-100' }, 
+        ]; 
+ 
+//         const TESTIMONIALS = [ 
+//             { id: 1, name: 'Michael R.', role: 'Frontend Dev', text: "This platform changed my career. The Web Dev 
+// bootcamp was exactly what I needed to land my first job.", avatar: 'MR' }, 
+//             { id: 2, name: 'Jessica L.', role: 'Marketing Manager', text: "Incredible value. The instructors are top
+// notch and the community is very supportive.", avatar: 'JL' }, 
+//             { id: 3, name: 'David K.', role: 'Student', text: "I love the self-paced nature of the courses. I can learn 
+// whenever I have free time.", avatar: 'DK' }, 
+//         ]; 
+ 
+        // State 
+        let enrolledCourses = []; 
+        let selectedCourse = null; 
+        let searchTerm = ''; 
+ 
+        // Elements 
+        const coursesGrid = document.getElementById('courses-grid'); 
+        const testimonialsGrid = document.getElementById('testimonials-grid'); 
+        const modal = document.getElementById('enroll-modal'); 
+        const toast = document.getElementById('success-toast'); 
+        const enrollmentCount = document.getElementById('enrollment-count'); 
+        const noResults = document.getElementById('no-results'); 
+ 
+        // Functions 
+        function renderCourses() { 
+            const filtered = COURSES.filter(c =>  
+                c.title.toLowerCase().includes(searchTerm.toLowerCase()) ||  
+                c.category.toLowerCase().includes(searchTerm.toLowerCase()) 
+            ); 
+ 
+            if (filtered.length === 0) { 
+                coursesGrid.innerHTML = ''; 
+                noResults.classList.remove('hidden-custom'); 
+            } else { 
+                noResults.classList.add('hidden-custom'); 
+                coursesGrid.innerHTML = filtered.map(course => { 
+                    const isEnrolled = enrolledCourses.includes(course.id); 
+                    const btnClass = isEnrolled  
+                        ? 'bg-green-100 text-green-700 cursor-default flex items-center gap-1'  
+                        : 'bg-gray-900 text-white hover:bg-gray-800'; 
+                    const btnText = isEnrolled  
+                        ? `<i data-lucide="check-circle" class="w-3 h-3"></i> Enrolled`  
+                        : 'Enroll Now'; 
+                     
+                    // Render Stars 
+                    const stars = Array(5).fill(0).map((_, i) =>  
+                        `<i data-lucide="star" class="w-3 h-3 text-yellow-400 fill-yellow-400"></i>` 
+                    ).join(''); 
+ 
+                    return ` 
+                        <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-xl 
+transition-all duration-300 flex flex-col overflow-hidden group"> 
+                            <div class="h-32 ${course.image} flex items-center justify-center relative"> 
+                                <i data-lucide="monitor-play" class="text-indigo-900/20 w-16 h-16 group-hover:scale-110 
+transition-transform duration-300"></i> 
+                                <span class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded text-xs 
+font-bold text-indigo-700">${course.category}</span> 
+                            </div> 
+                            <div class="p-5 flex-1 flex flex-col"> 
+                                <h3 class="font-bold text-gray-900 mb-1 leading-tight text-lg">${course.title}</h3> 
+                                <p class="text-sm text-gray-500 mb-3">${course.instructor}</p> 
+                                <div class="flex items-center gap-1 mb-4 text-sm"> 
+                                    <div class="flex gap-0.5">${stars}</div> 
+                                    <span class="font-bold text-gray-900 ml-1">${course.rating}</span> 
+                                    <span class="text-gray-400">(${(course.students / 1000).toFixed(1)}k students)</span> 
+                                </div> 
+                                <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-50"> 
+                                    <span class="font-bold text-lg text-indigo-600">${course.price}</span> 
+                                    <button onclick="handleEnroll(${course.id})" ${isEnrolled ? 'disabled' : ''} class="px-4 py
+2 rounded-lg text-sm font-medium transition ${btnClass}"> 
+                                        ${btnText} 
+                                    </button> 
+                                </div> 
+                            </div> 
+                        </div> 
+                    `; 
+                }).join(''); 
+            } 
+            lucide.createIcons(); 
+        } 
+ 
+        function renderTestimonials() { 
+            testimonialsGrid.innerHTML = TESTIMONIALS.map(t => { 
+                const stars = Array(5).fill(0).map(() => `<i data-lucide="star" class="w-3 h-3 text-yellow-400 fill
+yellow-400"></i>`).join(''); 
+                return ` 
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"> 
+                        <div class="flex items-center gap-3 mb-4"> 
+                            <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text
+indigo-700 font-bold text-sm border border-indigo-200"> 
+                                ${t.avatar} 
+                            </div> 
+                            <div> 
+                                <div class="font-bold text-gray-900 text-sm">${t.name}</div> 
+                                <div class="text-xs text-gray-500">${t.role}</div> 
+                            </div> 
+                        </div> 
+                        <p class="text-gray-600 text-sm italic leading-relaxed">"${t.text}"</p> 
+                        <div class="flex gap-1 mt-3">${stars}</div> 
+                    </div> 
+                `; 
+            }).join(''); 
+            lucide.createIcons(); 
+        } 
+ 
+        function handleEnroll(id) { 
+            selectedCourse = COURSES.find(c => c.id === id); 
+            if (!selectedCourse) return; 
+ 
+            // Populate Modal 
+            document.getElementById('modal-course-title').innerText = selectedCourse.title; 
+            document.getElementById('modal-course-instructor').innerText = selectedCourse.instructor; 
+            document.getElementById('modal-course-price').innerText = selectedCourse.price; 
+            document.getElementById('modal-btn-price').innerText = selectedCourse.price; 
+ 
+            modal.classList.remove('hidden-custom'); 
+        } 
+ 
+        function closeModal() { 
+            modal.classList.add('hidden-custom'); 
+            selectedCourse = null; 
+        } 
+ 
+        function confirmEnrollment() { 
+            if (selectedCourse && !enrolledCourses.includes(selectedCourse.id)) { 
+                enrolledCourses.push(selectedCourse.id); 
+                updateEnrollmentUI(); 
+                renderCourses(); // Re-render to update button state 
+                 
+                // Show Success Toast 
+                toast.classList.remove('hidden-custom'); 
+                toast.classList.add('flex', 'animate-bounce-in'); 
+                setTimeout(() => { 
+                    toast.classList.add('hidden-custom'); 
+                    toast.classList.remove('flex', 'animate-bounce-in'); 
+                }, 3000); 
+            } 
+            closeModal(); 
+        } 
+ 
+        function updateEnrollmentUI() { 
+            const count = enrolledCourses.length; 
+            enrollmentCount.innerText = count > 0 ? `${count} Enrolled` : 'Start Learning'; 
+        } 
+ 
+        // Event Listeners 
+        document.getElementById('search-input').addEventListener('input', (e) => { 
+            searchTerm = e.target.value; 
+            renderCourses(); 
+        }); 
+ 
+        // Initialize 
+        renderCourses(); 
+        renderTestimonials(); 
+        lucide.createIcons(); 
+    </script> 
+</body> 
+</html>
